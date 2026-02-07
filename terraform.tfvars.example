@@ -1,0 +1,62 @@
+# Example Terraform variables - Copy to terraform.tfvars and customize
+# Do NOT commit terraform.tfvars to version control
+
+################################################################################
+# AWS Configuration
+################################################################################
+
+aws_region = "us-east-1"
+
+################################################################################
+# Network Configuration
+################################################################################
+
+vpc_cidr               = "10.0.0.0/16"
+public_subnet_cidrs    = ["10.0.1.0/24", "10.0.2.0/24"]
+private_subnet_cidrs   = ["10.0.10.0/24", "10.0.11.0/24"]
+
+################################################################################
+# EC2 Instance Configuration
+################################################################################
+
+instance_type    = "t3.micro"
+root_volume_size = 20
+
+################################################################################
+# Load Balancer Configuration
+################################################################################
+
+alb_name             = "ha-alb"
+alb_internal         = false
+target_port          = 80
+health_check_path    = "/"
+health_check_interval = 30
+health_check_timeout  = 5
+healthy_threshold    = 2
+unhealthy_threshold  = 3
+
+################################################################################
+# Auto Scaling Configuration
+################################################################################
+
+asg_name                      = "ha-asg"
+asg_min_size                  = 2
+asg_max_size                  = 4
+asg_desired_capacity          = 2
+asg_health_check_type         = "ELB"
+asg_health_check_grace_period = 300
+
+################################################################################
+# Tagging
+################################################################################
+
+project_name = "ha-app"
+environment  = "production"
+
+tags = {
+  Terraform   = "true"
+  Project     = "HA-Application"
+  Environment = "production"
+  Owner       = "DevOps"
+  CostCenter  = "Engineering"
+}
